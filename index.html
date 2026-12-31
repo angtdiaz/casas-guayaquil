@@ -125,10 +125,11 @@ select { font: inherit; font-size: 14px; color: var(--ink); background: #FBFAF7;
 .vform { display: grid; gap: 8px; } .vform label { font-size: 12px; font-weight: 600; color: var(--muted); display: grid; gap: 3px; }
 .vform input, .vform textarea, .vform select { font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; background: #FBFAF7; min-width: 0; width: 100%; }
 .vform .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .calhead b { font-size: 15px; text-transform: capitalize; }
+.calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; } .calhead b { font-size: 15px; }
+.btn[hidden] { display: none; }
 .calhead button { font: 600 16px Inter; border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 34px; height: 30px; cursor: pointer; }
 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; } .cal .dw { font-size: 11px; color: var(--muted); text-align: center; font-weight: 600; }
-.cal button { aspect-ratio: 1; border: 1px solid var(--line); background: #fff; border-radius: 8px; font: 500 13px Inter; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; }
+.cal button { height: 42px; border: 1px solid var(--line); background: #fff; border-radius: 8px; font: 500 13px Inter; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; }
 .cal button.out { visibility: hidden; } .cal button.today { border-color: var(--accent); font-weight: 700; } .cal button.has { background: var(--accent-soft); }
 .cal .pts { display: flex; gap: 2px; } .cal .pt { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); } .cal .pt.hecha { background: var(--good); } .cal .pt.confirmar { background: var(--warn); } .cal .pt.cancelada { background: #bbb; }
 .vlist h4 { margin: 14px 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
@@ -490,7 +491,7 @@ select { font: inherit; font-size: 14px; color: var(--ink); background: #FBFAF7;
     $("v-nostore").hidden = !!store;
     fillLists();
     const first = new Date(CAL.y, CAL.m, 1), start = (first.getDay() + 6) % 7, days = new Date(CAL.y, CAL.m + 1, 0).getDate();
-    $("cal-title").textContent = first.toLocaleDateString("es-EC", { month: "long", year: "numeric" });
+    const mt = first.toLocaleDateString("es-EC", { month: "long", year: "numeric" }); $("cal-title").textContent = mt.charAt(0).toUpperCase() + mt.slice(1);
     let h = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"].map((d) => `<div class="dw">${d}</div>`).join("");
     for (let i = 0; i < start; i++) h += `<button type="button" class="out" tabindex="-1" aria-hidden="true"></button>`;
     for (let d = 1; d <= days; d++) {
